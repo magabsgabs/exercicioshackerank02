@@ -1,0 +1,95 @@
+function birthdayCakeCandles(candles) {
+
+    let alta=0;
+    let totalV = 0;
+    for(let i = 0; i < candles.length; i++){
+        if(candles[i] > alta){
+            alta = candles[i];
+        }
+    }
+    
+    for (let c = 0; c < candles.length; c++){
+          if(candles[c] === alta){
+                totalV++;
+            }
+    }
+    return totalV;
+
+
+
+function compareTriplets(a, b) {
+    let alice = 0;
+    let bob = 0;
+    
+    for(let i = 0;i < 3;i++){
+        if(a[i] > b[i])
+        {
+            alice++;
+        }else if(a[i] < b[i])
+        {
+            bob++;
+        }
+    }
+    
+    return [alice , bob]
+}
+
+
+function kangaroo(x1, v1, x2, v2) {
+
+     if (v1 === v2) {
+        return x1 === x2 ? "YES" : "NO";
+    }
+    
+    const numerador = x2 - x1;
+    const denominador = v1 - v2;
+    
+    if (denominador === 0) return "NO";
+
+    if (numerador % denominador === 0 && (numerador / denominador) >= 0) {
+        return "YES";
+    }
+    return "NO";
+    
+}
+
+
+
+function timeConversion(s) {
+    const periodo = s.slice(-2); 
+    let partesTempo = s.slice(0, -2).split(':');
+
+    let hora = parseInt(partesTempo[0]);
+    const minuto = partesTempo[1];
+    const segundo = partesTempo[2];
+
+    if (periodo === 'PM' && hora !== 12) {
+        hora += 12;
+    } else if (periodo === 'AM' && hora === 12) {
+        hora = 0;
+    }
+
+    const formatado = hora.toString().padStart(2, '0');
+
+    return ${formatado}:${minuto}:${segundo};
+
+}
+
+
+
+
+function diagonalDifference(arr) {
+        let n = arr.length;
+        let principal = 0;
+        let secundaria = 0;
+
+    for (let i = 0; i < n; i++) {
+        principal += arr[i][i];
+        secundaria += arr[i][n - 1 - i];
+    }
+
+    return Math.abs(principal - secundaria);
+
+}
+ 
+
